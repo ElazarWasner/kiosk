@@ -8,6 +8,7 @@ def show_menu() -> None:
     print()
     print("1. Show items")
     print("2. New order")
+    print("3. Show receipt")
     print("5. Cancel last order")
     print("0. Exit")
 def main() -> None:
@@ -23,6 +24,9 @@ def main() -> None:
                 print("Order added")
             else:
                 print("Order failed")
+        elif choice == "3":
+            total = orders.payment(orders.order_list, stock.items)
+            display.print_payment(orders.order_list, total)        
         elif choice == "5":
             last_order= orders.cancel_last_order()
             if last_order is None:
