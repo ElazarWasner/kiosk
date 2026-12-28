@@ -8,7 +8,6 @@ def show_menu() -> None:
     print()
     print("1. Show items")
     print("2. New order")
-    print("5. Cancel last order")
     print("0. Exit")
 def main() -> None:
     while True:
@@ -23,13 +22,6 @@ def main() -> None:
                 print("Order added")
             else:
                 print("Order failed")
-        elif choice == "5":
-            last_order= orders.cancel_last_order()
-            if last_order is None:
-                print('No orders to cancel')
-            else:
-                print(f'Canceled: {last_order["name"]} x {last_order["count"]}')
-
         elif choice == "0":
                 print("Bye")
                 break
