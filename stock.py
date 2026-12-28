@@ -14,3 +14,9 @@ def take_from_stock(name: str, count: int) -> bool:
         return False
     item["amount"] -= count
     return True
+def return_to_stock(name ,count) -> bool:
+    for item in items:
+        if item["name"] == name:
+            item["amount"]+=count
+            return True
+    return False
